@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bihar Govt Services</title>
+
+<style>
+body{
+    margin:0;
+    font-family:"Poppins",sans-serif;
+    background:#eef1f6;
+}
+
+/* Header */
+.header{
+    display:flex;
+    align-items:center;
+    gap:12px;
+    padding:15px;
+    background:linear-gradient(135deg,#0d47a1,#1976d2);
+    color:white;
+}
+.logo{
+    width:50px;
+    height:50px;
+    border-radius:12px;
+    border:2px solid #fff;
+}
+.brand-name{
+    font-size:22px;
+    font-weight:700;
+}
+
+/* Search */
+.search-box{
+    display:flex;
+    gap:10px;
+    padding:10px 15px;
+    margin:12px 15px;
+    background:#fff;
+    border-radius:20px;
+    box-shadow:0 4px 15px rgba(0,0,0,.08);
+}
+.search-box input{
+    flex:1;
+    border:none;
+    outline:none;
+    font-size:16px;
+}
+.search-box button{
+    background:#1976d2;
+    border:none;
+    color:#fff;
+    padding:8px 16px;
+    border-radius:14px;
+    font-weight:600;
+    cursor:pointer;
+}
+.search-box button:hover{
+    background:#0d47a1;
+}
+
+/* Results */
+.results-container{
+    margin:15px;
+    display:flex;
+    flex-direction:column;
+    gap:12px;
+}
+.link-box{
+    background:#fff;
+    padding:15px 18px;
+    border-radius:16px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-weight:600;
+    box-shadow:0 4px 18px rgba(0,0,0,.1);
+    cursor:pointer;
+    transition:.3s;
+}
+.link-box:hover{
+    transform:scale(1.02);
+    background:#f8f9fa;
+}
+.arrow{
+    color:#1976d2;
+    font-size:20px;
+}
+
+/* Bottom Quick Menu */
+.bottom-boxes{
+    position:fixed;
+    bottom:12px;
+    right:12px;
+    display:grid;
+    grid-template-columns:repeat(2,80px);
+    gap:10px;
+}
+.bottom-box{
+    background:#1976d2;
+    color:#fff;
+    border-radius:14px;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    font-size:13px;
+    padding:6px;
+    cursor:pointer;
+}
+.bottom-box:hover{
+    background:#0d47a1;
+}
+
+/* Mobile */
+@media(max-width:480px){
+    .brand-name{font-size:18px;}
+    .link-box{font-size:14px;}
+}
+</style>
+</head>
+
+<body>
+
+<!-- Header -->
+<div class="header">
+    <img src="logo.png" class="logo">
+    <div class="brand-name">Daffodil Public School</div>
+</div>
+
+<!-- Search -->
+<div class="search-box">
+    <input type="text" id="searchInput" placeholder="Search Bihar Service..." onkeyup="filterLinks()">
+    <button>Search</button>
+</div>
+
+<!-- Results -->
+<div class="results-container" id="resultsContainer">
+
+<!-- CENTRAL -->
+<div class="link-box" data-name="Aadhaar Card" onclick="openDesktop('https://myaadhaar.uidai.gov.in/')">
+Aadhaar Card <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="PAN Card" onclick="openDesktop('https://www.onlineservices.nsdl.com/')">
+PAN Card <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Voter ID" onclick="openDesktop('https://voters.eci.gov.in/')">
+Voter ID Card <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Ayushman Bharat" onclick="openDesktop('https://beneficiary.nha.gov.in/')">
+Ayushman Bharat Card <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="e Shram" onclick="openDesktop('https://eshram.gov.in/')">
+e-Shram Card <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="DigiLocker" onclick="openDesktop('https://www.digilocker.gov.in/')">
+DigiLocker <span class="arrow">›</span>
+</div>
+
+<!-- BIHAR -->
+<div class="link-box" data-name="RTPS Bihar" onclick="openDesktop('https://serviceonline.bihar.gov.in/')">
+RTPS Bihar (Certificates) <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Ration Card Bihar" onclick="openDesktop('https://epos.bihar.gov.in/')">
+Bihar Ration Card <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Kanya Utthan Yojana" onclick="openDesktop('https://medhasoft.bihar.gov.in/')">
+Mukhyamantri Kanya Utthan Yojana <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Balika Cycle Yojana" onclick="openDesktop('https://medhasoft.bihar.gov.in/')">
+Balika Cycle / Poshak Yojana <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Student Credit Card" onclick="openDesktop('https://www.7nishchay-yuvaupmission.bihar.gov.in/')">
+Student Credit Card Yojana <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Kushal Yuva" onclick="openDesktop('https://www.skillmissionbihar.org/')">
+Kushal Yuva Program <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Udyami Yojana" onclick="openDesktop('https://udyami.bihar.gov.in/')">
+Mukhyamantri Udyami Yojana <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Labour Card Bihar" onclick="openDesktop('https://labour.bihar.gov.in/')">
+Bihar Labour Card <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Pension Bihar" onclick="openDesktop('https://socialsecurity.bihar.gov.in/')">
+Bihar Pension Yojana <span class="arrow">›</span>
+</div>
+
+<div class="link-box" data-name="Scholarship Bihar" onclick="openDesktop('https://scholarships.gov.in/')">
+Bihar Scholarship Portal <span class="arrow">›</span>
+</div>
+
+</div>
+
+<!-- Bottom Quick Buttons -->
+<div class="bottom-boxes">
+    <div class="bottom-box" onclick="openDesktop('https://bihar.gov.in')">Bihar Govt</div>
+    <div class="bottom-box" onclick="openDesktop('https://serviceonline.bihar.gov.in')">RTPS</div>
+    <div class="bottom-box" onclick="openDesktop('https://epos.bihar.gov.in')">Ration</div>
+    <div class="bottom-box" onclick="openDesktop('https://udyami.bihar.gov.in')">Udyami</div>
+</div>
+
+<script>
+function openDesktop(url){
+    window.open(url,"_blank");
+}
+
+function filterLinks(){
+    let input=document.getElementById("searchInput").value.toLowerCase();
+    let items=document.querySelectorAll(".link-box");
+    items.forEach(item=>{
+        let name=item.dataset.name.toLowerCase();
+        item.style.display=name.includes(input)?"flex":"none";
+    });
+}
+</script>
+
+</body>
+</html>
